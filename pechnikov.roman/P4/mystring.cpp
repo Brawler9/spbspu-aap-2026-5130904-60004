@@ -48,7 +48,7 @@ namespace pechnikov
   }
   String& String::operator=(const String& str)
   {
-    char* new_data = new char[str.size_ + 1];
+    char* const new_data = new char[str.size_ + 1];
     size_ = str.size_;
     for (size_t i = 0; i < size_; i++)
     {
@@ -80,7 +80,7 @@ namespace pechnikov
     {
       throw std::out_of_range("add index out of range");
     }
-    char* new_data = new char[size_ + 2];
+    char* const new_data = new char[size_ + 2];
     for (size_t i = 0; i < ind; i++)
     {
       new_data[i] = data_[i];
@@ -106,8 +106,8 @@ namespace pechnikov
       return;
     }
     String str = s;
-    size_t dop = str.size();
-    char* new_data = new char[size_ + dop + 1];
+    const size_t dop = str.size();
+    char* const new_data = new char[size_ + dop + 1];
     for (size_t i = 0; i < ind; i++)
     {
       new_data[i] = data_[i];
@@ -132,7 +132,7 @@ namespace pechnikov
     {
       throw std::out_of_range("del index out of range");
     }
-    char* new_data = new char[size_];
+    char* const new_data = new char[size_];
     for (size_t i = 0; i < ind; i++)
     {
       new_data[i] = data_[i];
@@ -161,7 +161,7 @@ namespace pechnikov
     {
       throw std::invalid_argument("del ind2 > sizestr incorrect");
     }
-    char* new_data = new char[size_ - (ind2 - ind1 + 1) + 1];
+    char* const new_data = new char[size_ - (ind2 - ind1 + 1) + 1];
     for (size_t i = 0; i < ind1; i++)
     {
       new_data[i] = data_[i];
