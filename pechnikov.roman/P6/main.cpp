@@ -8,8 +8,9 @@ namespace pechnikov
 {
   void printFrame(const rectangle_t& frame)
   {
-    std::cout << "width=" << frame.width << " height=" << frame.height << " pos=(" << frame.pos.x << ", " << frame.pos.y
-    << ")\n";
+    std::cout << "width=" << frame.width;
+    std::cout << " height=" << frame.height;
+    std::cout << " pos=(" << frame.pos.x << ", " << frame.pos.y << ")\n";
   }
 
   void printShapes(const CompositeShape& shapes)

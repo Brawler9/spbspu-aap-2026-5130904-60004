@@ -9,7 +9,7 @@ namespace pechnikov
   {}
 
   CompositeShape::CompositeShape(const CompositeShape& a):
-    shapes_(a.empty() ? nullptr : new Shape* [a.size_]),
+    shapes_(a.empty() ? nullptr : new Shape*[a.size_]),
     size_(0)
   {
     try
@@ -37,7 +37,7 @@ namespace pechnikov
     if (this != &a)
     {
       clear();
-      shapes_ = new Shape* [a.size_];
+      shapes_ = new Shape*[a.size_];
       size_ = 0;
       try
       {
@@ -158,7 +158,7 @@ namespace pechnikov
     {
       throw std::out_of_range("index out dlya add");
     }
-    Shape** const new_shapes = new Shape* [size_ + 1];
+    Shape** const new_shapes = new Shape*[size_ + 1];
     try
     {
       new_shapes[ind] = shape.clone();
@@ -251,7 +251,7 @@ namespace pechnikov
       clear();
       return;
     }
-    Shape** const new_shapes = new Shape* [size_ - 1];
+    Shape** const new_shapes = new Shape*[size_ - 1];
     for (std::size_t i = 0; i < ind; i++)
     {
       new_shapes[i] = shapes_[i];
