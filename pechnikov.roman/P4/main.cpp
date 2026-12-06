@@ -3,9 +3,9 @@
 
 namespace pechnikov
 {
-    std::istream& getLine(std::istream& in, String& str);
-    char* delspace(const char* str, char* nice_str, size_t lenght) noexcept;
-    std::ostream& operator<<(std::ostream& out, const String& s);
+  std::istream& getLine(std::istream& in, String& str);
+  char* delspace(const char* str, char* nice_str, size_t lenght) noexcept;
+  std::ostream& operator<<(std::ostream& out, const String& s);
 }
 
 int main()
@@ -63,13 +63,13 @@ char* pechnikov::delspace(const char* str, char* buf, size_t length) noexcept
     }
     if (space_pod <= 1)
     {
-        buf[length_nice] = str[i];
-        length_nice += 1;
+      buf[length_nice] = str[i];
+      length_nice += 1;
     }
   }
   if (length_nice > 0 && buf[length_nice - 1] == ' ')
   {
-      --length_nice;
+    --length_nice;
   }
 
   buf[length_nice] = '\0';

@@ -20,7 +20,8 @@ namespace pechnikov
     }
     else
     {
-      for (; str[size_] != '\0'; ++size_);
+      for (; str[size_] != '\0'; ++size_)
+      {}
       data_ = new char[size_ + 1];
       for (size_t i = 0; i < size_; i++)
       {
