@@ -7,7 +7,7 @@ namespace pechnikov
     shapes_(nullptr),
     size_(0)
   {}
-  
+
   CompositeShape::CompositeShape(const CompositeShape& a):
     shapes_(a.empty() ? nullptr : new Shape *[a.size_]),
     size_(0)
