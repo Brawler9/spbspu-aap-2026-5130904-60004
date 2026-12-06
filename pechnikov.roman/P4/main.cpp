@@ -1,102 +1,87 @@
 #include <iostream>
-#include <stdexcept>
+#include "mystring.hpp"
 
 namespace pechnikov
 {
-  void delspace(const char *, char *, int);
+    std::istream& getLine(std::istream& in, String& str);
+    char* delspace(const char* str, char* nice_str, size_t lenght) noexcept;
+    std::ostream& operator<<(std::ostream& out, const String& s);
 }
+
 
 int main()
 {
-  const int initial_max_size = 16;
-  int max_size = initial_max_size;
-  int length = 0;
-  char *str = nullptr;
-  char *nice_str = nullptr;
+    char* buf = nullptr;
+    try
+    {
+        pechnikov::String str;
+        pechnikov::getLine(std::cin, str);
+        buf = new char[str.size() + 1];
 
-  try
-  {
-    str = new char[max_size + 1];
+        pechnikov::String nice_str = pechnikov::delspace(str.data(), buf, str.size());
+        delete[] buf;
+        buf = nullptr;
+
+        std::cout << nice_str << "\n";
+    }
+    catch (const std::exception& err)
+    {
+        delete[] buf;
+        std::cerr << err.what() << "\n";
+        return 1;
+    }
+}
+
+
+std::istream& pechnikov::getLine(std::istream& in, String& str)
+{
     while (true)
     {
-      const int ch = std::cin.get();
-      if (ch == EOF || ch == '\n')
-      {
-        break;
-      }
-      if (length >= max_size)
-      {
-        char *const new_str = new char[max_size * 2 + 1];
-        for (int i = 0; i < length; i++)
+        const int ch = in.get();
+        if (ch == EOF || ch == '\n')
         {
-          new_str[i] = str[i];
+            break;
         }
-        delete[] str;
-        str = new_str;
-        max_size = max_size * 2;
-      }
-      str[length] = ch;
-      ++length;
+        str.add(str.size(), ch);
     }
-    str[length] = '\0';
-    if (length == 0)
-    {
-      throw std::invalid_argument("Empty string");
-    }
-    nice_str = new char[length + 1];
-
-    pechnikov::delspace(str, nice_str, length);
-    std::cout << nice_str << "\n";
-
-    delete[] nice_str;
-    nice_str = nullptr;
-    delete[] str;
-    str = nullptr;
-
-    return 0;
-  }
-  catch (const std::bad_alloc &)
-  {
-    delete[] nice_str;
-    nice_str = nullptr;
-    delete[] str;
-    str = nullptr;
-    std::cerr << "error memory";
-    return 1;
-  }
-  catch (const std::invalid_argument &err)
-  {
-    std::cerr << err.what() << '\n';
-    delete[] str;
-    str = nullptr;
-    return 2;
-  }
+    return in;
 }
 
-void pechnikov::delspace(const char *str, char *nice_str, int length)
+char* pechnikov::delspace(const char* str, char* buf, size_t length) noexcept
 {
-  int space_pod = 1;
-  int length_nice = 0;
-  for (int i = 0; i < length; i++)
-  {
-    if (str[i] == ' ')
+    int space_pod = 1;
+    int length_nice = 0;
+    for (size_t i = 0; i < length; i++)
     {
-      space_pod += 1;
+        if (str[i] == ' ')
+        {
+            space_pod += 1;
+        }
+        else
+        {
+            space_pod = 0;
+        }
+        if (space_pod <= 1)
+        {
+            buf[length_nice] = str[i];
+            length_nice += 1;
+        }
     }
-    else
+    if (length_nice > 0 && buf[length_nice - 1] == ' ')
     {
-      space_pod = 0;
+        --length_nice;
     }
-    if (space_pod <= 1)
-    {
-      nice_str[length_nice] = str[i];
-      length_nice += 1;
-    }
-  }
-  if (length_nice > 0 && nice_str[length_nice - 1] == ' ')
-  {
-    --length_nice;
-  }
 
-  nice_str[length_nice] = '\0';
+    buf[length_nice] = '\0';
+    return buf;
 }
+
+std::ostream& pechnikov::operator<<(std::ostream& out, const pechnikov::String& s)
+{
+    for (size_t i = 0; i < s.size_; i++)
+    {
+        out << s[i];
+    }
+    return out;
+}
+
