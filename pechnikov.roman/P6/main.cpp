@@ -25,7 +25,7 @@ namespace pechnikov
   }
   void niceshape(CompositeShape& shape, point_t tochka, double k)
   {
-    rectangle_t rec = shape.getFrameRect();
+    const rectangle_t rec = shape.getFrameRect();
     const point_t oldpos = rec.pos;
     const double dx = tochka.x - oldpos.x;
     const double dy = tochka.y - oldpos.y;
@@ -38,21 +38,21 @@ int main()
 {
   const double rect_width = 4.0;
   const double rect_height = 2.0;
-  const pechnikov::point_t rect_pos = { 1.0, 1.0 };
+  const pechnikov::point_t rect_pos = {1.0, 1.0};
 
-  const pechnikov::rectangle_t rect2_data{ 6.0, 4.0, {-2.0, -1.0} };
+  const pechnikov::rectangle_t rect2_data{6.0, 4.0, {-2.0, -1.0}};
 
   const double radius = 5.0;
-  const pechnikov::point_t circ_pos = { 8.0, 3.0 };
+  const pechnikov::point_t circ_pos = {8.0, 3.0};
 
   const double diag_x = 3.0;
   const double diag_y = 1.5;
-  const pechnikov::point_t diam_pos = { -4.0, 2.0 };
+  const pechnikov::point_t diam_pos = {-4.0, 2.0};
 
   try
   {
     const pechnikov::Rectangle rectangle(rect_width, rect_height, rect_pos);
-    const pechnikov::Circle circle(radius,circ_pos);
+    const pechnikov::Circle circle(radius, circ_pos);
     const pechnikov::Diamond diamond(diag_x, diag_y, diam_pos);
     const pechnikov::Rectangle rectangle2(rect2_data.width, rect2_data.height, rect2_data.pos);
 
