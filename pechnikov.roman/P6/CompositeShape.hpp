@@ -47,5 +47,4 @@ namespace pechnikov
   };
 }
 
-
 #endif
