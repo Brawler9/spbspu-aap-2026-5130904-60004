@@ -26,9 +26,9 @@ namespace pechnikov
     void niceshape(CompositeShape& shape, point_t tochka, double k)
     {
         rectangle_t rec = shape.getFrameRect();
-        point_t oldpos = rec.pos;
-        double dx = tochka.x - oldpos.x;
-        double dy = tochka.y - oldpos.y;
+        const point_t oldpos = rec.pos;
+        const double dx = tochka.x - oldpos.x;
+        const double dy = tochka.y - oldpos.y;
         shape.scale(k);
         shape.move({oldpos.x + dx - k * dx, oldpos.y + dy - k * dy});
     }
