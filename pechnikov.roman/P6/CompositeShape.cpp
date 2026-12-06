@@ -3,10 +3,14 @@
 
 namespace pechnikov
 {
-  CompositeShape::CompositeShape() : shapes_(nullptr), size_(0)
-  {
-  }
-  CompositeShape::CompositeShape(const CompositeShape& a) : shapes_(a.empty() ? nullptr : new Shape * [a.size_]), size_(0)
+  CompositeShape::CompositeShape():
+    shapes_(nullptr),
+    size_(0)
+  {}
+  
+  CompositeShape::CompositeShape(const CompositeShape& a):
+    shapes_(a.empty() ? nullptr : new Shape *[a.size_]),
+    size_(0)
   {
     try
     {
@@ -21,7 +25,9 @@ namespace pechnikov
       throw;
     }
   }
-  CompositeShape::CompositeShape(CompositeShape&& a) noexcept : shapes_(a.shapes_), size_(a.size_)
+  CompositeShape::CompositeShape(CompositeShape&& a) noexcept:
+    shapes_(a.shapes_),
+    size_(a.size_)
   {
     a.shapes_ = nullptr;
     a.size_ = 0;
@@ -31,7 +37,7 @@ namespace pechnikov
     if (this != &a)
     {
       clear();
-      shapes_ = new Shape * [a.size_];
+      shapes_ = new Shape *[a.size_];
       size_ = 0;
       try
       {
@@ -78,7 +84,7 @@ namespace pechnikov
   {
     if (empty())
     {
-      return { 0.0, 0.0 , {0.0,0.0} };
+      return {0.0, 0.0, {0.0, 0.0}};
     }
     const rectangle_t first_frame = shapes_[0]->getFrameRect();
     double xmin = first_frame.pos.x - first_frame.width / 2;
@@ -112,7 +118,7 @@ namespace pechnikov
         ymax = top;
       }
     }
-    return { xmax - xmin, ymax - ymin, {(xmax + xmin) / 2,(ymax + ymin) / 2} };
+    return {xmax - xmin, ymax - ymin, {(xmax + xmin) / 2,(ymax + ymin) / 2}};
   }
   void CompositeShape::move(const point_t& pos)
   {
@@ -152,7 +158,7 @@ namespace pechnikov
     {
       throw std::out_of_range("index out dlya add");
     }
-    Shape** new_shapes = new Shape * [size_ + 1];
+    Shape** new_shapes = new Shape *[size_ + 1];
     try
     {
       new_shapes[ind] = shape.clone();
