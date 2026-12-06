@@ -1,5 +1,5 @@
-#ifndef MY_STRING_HPP
-#define MY_STRING_HPP
+#ifndef MYSTRING_HPP
+#define MYSTRING_HPP
 #include <stdexcept>
 #include <cstddef>
 
